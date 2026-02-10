@@ -1,0 +1,231 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("heart-bg.jpg");
+    font-family: "Pixelify Sans", sans-serif;
+}
+
+/* Envelope Screen */
+#envelope-container {
+    text-align: center;
+    cursor:pointer;
+}
+
+@keyframes pulse {
+    0% {
+        transform:scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+#envelope{
+    width: 120px;
+    animation: pulse 1.5s infinite;
+    cursor: pointer;
+}
+
+#letter-container{
+    display: none;
+    position:fixed;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+}
+
+.letter-window{
+  width: 85vw;
+  max-width: 600px;
+  aspect-ratio: 3/2;
+  padding: 30px 30px 0 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-image: url("window.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 12px;
+    gap: 1px;
+    padding-top: 120px;
+
+    transform: scale(1.2);
+    opacity: 0;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.letter-window.open {
+    transform: scale(1);
+    opacity: 1;
+}
+
+#page-2 {
+    background-size: 100% !important;
+}
+
+h1 {
+    font-size: 20px;
+    margin:0;
+}
+
+p {
+    font-size: 6px;
+}
+
+/* Cat */
+
+.cat {
+    width: 150px;
+    margin: 8px 0;
+    transition: width 0.4s ease;
+}
+
+.letter-window.final .cat {
+    width: 120px;
+}
+
+/* buttons */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    position: relative;
+}
+
+.no-wrapper{
+    position:relative;
+}
+
+.btn {
+    width: 80px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.yes-btn,
+.no-btn {
+width: 80px;
+height: auto;
+display: inline-block;
+}
+
+.yes-btn {
+    position: relative;
+    z-index: 2;
+    transform-origin: center center;
+    transition: transform 0.3s ease;
+}
+
+.no-btn {
+    z-index: 1;
+    position: relative;
+    transition: transform 0.15s ease;
+    cursor: default;
+}
+
+.final-text{
+    font-size: 22px;
+    line-height: 1.4;
+    text-align: center;
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: rgba(255,240,240,0.5);
+    border-radius: 12px;
+}
+/* ...existing code... */
+
+.page {
+  animation: slideInRight 0.6s ease-out forwards;
+}
+
+.page.slide-in {
+  animation: slideInRight 0.6s ease-out forwards;
+}
+
+.page.slide-out {
+  animation: slideOutLeft 0.6s ease-in forwards;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutLeft {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+}
+
+.poem-text {
+  font-size: 14px;
+  line-height: 1;
+  color: #333;
+  text-align: left;
+  padding: 20px 0px 4px 0px;
+  margin-top: -45px;
+  font-family: "Pixelify Sans", sans-serif;
+  flex-grow: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  max-height: 100%;
+  /* overflow: hidden; */
+}
+
+ .poem-text p {
+  font-size: 10px;
+  padding-left: 5px;
+  margin: 0px;
+  margin-top: -15px;
+  margin-right: 20px;
+}
+
+/* Pink scrollbar styling */
+.poem-text::-webkit-scrollbar {
+  width: 10px;
+}
+
+.poem-text::-webkit-scrollbar-track {
+  background: rgba(255, 240, 240, 0.3);
+  border-radius: 5px;
+}
+
+.poem-text::-webkit-scrollbar-thumb {
+  background: #ff69b4;
+  border-radius: 5px;
+}
+
+.poem-text::-webkit-scrollbar-thumb:hover {
+  background: #ff1493;
+}
+
+.poem-text {
+  scrollbar-color: #ff69b4 rgba(255, 240, 240, 0.3);
+  scrollbar-width: thin;
+}
+
+.next-page-btn {
+  display: none;
+}
